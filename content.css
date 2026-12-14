@@ -1,0 +1,55 @@
+.booth-mass-filter-hidden {
+  display: none !important;
+}
+
+body.booth-mass-filter-reveal .booth-mass-filter-hidden {
+  display: revert !important;
+  opacity: 0.35;
+  outline: 2px dashed #d64545;
+  outline-offset: -2px;
+}
+
+#booth-mass-filter-banner {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 10px;
+  background: rgba(32, 32, 36, 0.94);
+  color: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#booth-mass-filter-banner .bmf-title {
+  font-weight: 700;
+}
+
+#booth-mass-filter-banner .bmf-shops {
+  margin-top: 2px;
+  color: #d8d8de;
+  word-break: break-word;
+}
+
+#booth-mass-filter-banner .bmf-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#booth-mass-filter-banner button {
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+#booth-mass-filter-banner button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}

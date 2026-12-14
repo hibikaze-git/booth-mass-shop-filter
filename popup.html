@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>BOOTH 大量出品フィルター</h1>
+
+  <label class="row">
+    <input type="checkbox" id="enabled">
+    <span>有効にする</span>
+  </label>
+
+  <label class="field">
+    <span>同一ページに何件以上あったら対象にするか</span>
+    <span class="threshold-row">
+      <input type="number" id="threshold" min="2" max="60" step="1">
+      <span>件以上</span>
+    </span>
+  </label>
+
+  <label class="field">
+    <span>非表示の仕方</span>
+    <select id="mode">
+      <option value="all">対象ショップの商品をすべて非表示</option>
+      <option value="excess">しきい値以降の商品だけ非表示</option>
+    </select>
+  </label>
+
+  <label class="field">
+    <span>除外しないショップ（1行に1つ。サブドメイン / ショップURL / ショップ名）</span>
+    <textarea id="whitelist" rows="4" placeholder="example-shop&#10;https://another.booth.pm/&#10;好きなショップ名"></textarea>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="includePreviousPage">
+    <span>前に開いたページのショップもカウントに含める</span>
+  </label>
+
+  <label class="field">
+    <span>何ページ前まで見るか</span>
+    <span class="threshold-row">
+      <input type="number" id="previousPageCount" min="1" max="10" step="1">
+      <span>ページ前まで</span>
+    </span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="applyAllPages">
+    <span>検索・カテゴリページ以外でも有効にする</span>
+  </label>
+
+  <label class="row">
+    <input type="checkbox" id="showBanner">
+    <span>非表示件数のバナーを表示する</span>
+  </label>
+
+  <p class="note">設定は自動で保存され、開いているBOOTHのページにもすぐ反映されます。前ページの記憶は同じタブ内だけで、タブを閉じると消えます。</p>
+  <p class="status" id="status"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "BOOTH 大量出品ショップフィルター"
+  },
+  "content_scripts": [
+    {
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://booth.pm/*",
+        "https://www.booth.pm/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "BOOTHの検索・カテゴリページで、同一ページに指定個数以上の商品があるショップの商品を非表示にします。",
+  "host_permissions": [
+    "https://booth.pm/*",
+    "https://www.booth.pm/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "BOOTH 大量出品ショップフィルター",
+  "permissions": [
+    "storage"
+  ],
+  "version": "1.2.0"
+}
