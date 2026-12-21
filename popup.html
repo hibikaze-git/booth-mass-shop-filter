@@ -56,7 +56,13 @@
     <span>非表示件数のバナーを表示する</span>
   </label>
 
-  <p class="note">設定は自動で保存され、開いているBOOTHのページにもすぐ反映されます。前ページの記憶は同じタブ内だけで、タブを閉じると消えます。</p>
+  <div class="settings-io">
+    <button type="button" id="exportSettings">設定を書き出す</button>
+    <button type="button" id="importSettings">設定を読み込む</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+
+  <p class="note">設定は自動で保存され、開いているBOOTHのページにもすぐ反映されます。過去ページの記憶は同じタブ内だけで、タブを閉じると消えます。</p>
   <p class="status" id="status"></p>
 
   <script src="popup.js"></script>

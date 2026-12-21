@@ -140,9 +140,22 @@
     return result;
   }
 
+  // 過去ページの連鎖から、現在ページ自身と、同じURLの古い重複を取り除く。
+  // 「戻る」で前のページに戻ると、そのページ自身が連鎖の奥に残るため、
+  // 先頭だけでなく全体から除かないと自分自身を過去ページとして数えてしまう
+  // （件数の内訳が膨らみ、excessモードでは残すべき商品まで隠れる）。
+  // 同じURLが複数ある場合は一番新しいものだけ残し、遡る枠を無駄にしない。
+  function dedupeSnapshots(snapshots, currentUrl) {
+    const seen = new Set();
+    return (snapshots || []).filter((snapshot) => {
+      if (!snapshot || snapshot.url === currentUrl || seen.has(snapshot.url)) return false;
+      seen.add(snapshot.url);
+      return true;
+    });
+  }
+
   // 保存済みスナップショット（最後に開いた一覧ページと、その過去ページの連鎖）から、
   // 現在のページにとっての「過去ページ」を新しい順に最大 limit 件取り出す。
-  // 同じURLの再読み込みでは、そのページ自身を過去ページとして数えないよう先頭を除く。
   function resolvePreviousSnapshots(stored, currentUrl, limit = MAX_PREVIOUS_PAGES) {
     const chain = [];
     let node = stored;
@@ -150,8 +163,7 @@
       chain.push({ url: node.url, cards: node.cards });
       node = node.previous;
     }
-    if (chain.length > 0 && chain[0].url === currentUrl) chain.shift();
-    return chain.slice(0, Math.max(0, limit));
+    return dedupeSnapshots(chain, currentUrl).slice(0, Math.max(0, limit));
   }
 
   // 現在ページと過去ページの配列から、保存用の入れ子スナップショットを作る
@@ -203,6 +215,7 @@
       cleanShopName,
       isListingPath,
       dedupeCards,
+      dedupeSnapshots,
       resolvePreviousSnapshots,
       buildSnapshot,
       DEFAULT_SETTINGS,
@@ -376,9 +389,12 @@
     const currentUrl = normalizedPageUrl();
     if (pageUrl && pageUrl !== currentUrl) {
       // ページ遷移なしにURLが変わった場合（SPA的な遷移）は直前のページを過去ページの先頭にする
-      previousSnapshots = lastCurrentSnapshot
-        ? [lastCurrentSnapshot, ...(previousSnapshots || [])].slice(0, MAX_PREVIOUS_PAGES)
-        : previousSnapshots || [];
+      previousSnapshots = dedupeSnapshots(
+        lastCurrentSnapshot
+          ? [lastCurrentSnapshot, ...(previousSnapshots || [])]
+          : previousSnapshots || [],
+        currentUrl
+      ).slice(0, MAX_PREVIOUS_PAGES);
       revealed = false;
       bannerDismissed = false;
       lastSignature = "";

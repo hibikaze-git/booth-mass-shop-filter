@@ -54,6 +54,26 @@ textarea {
   resize: vertical;
 }
 
+.settings-io {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.settings-io button {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #f6f6f6;
+  font: inherit;
+  cursor: pointer;
+}
+
+.settings-io button:hover {
+  background: #ececec;
+}
+
 .note {
   margin: 14px 0 0;
   color: #666;
