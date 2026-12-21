@@ -1,12 +1,9 @@
-.booth-mass-filter-hidden {
+body:not(.booth-mass-filter-reveal) .booth-mass-filter-hidden {
   display: none !important;
 }
 
 body.booth-mass-filter-reveal .booth-mass-filter-hidden {
-  display: revert !important;
   opacity: 0.35;
-  outline: 2px dashed #d64545;
-  outline-offset: -2px;
 }
 
 #booth-mass-filter-banner {
